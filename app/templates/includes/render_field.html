@@ -1,0 +1,15 @@
+{% macro render_field(field) %}
+<div class="mb-3">
+    <label for="{{ field.id }}" class="form-label fw-semibold">{{ field.label.text }}</label>
+    {% if field.errors %}
+        {{ field(class="form-control is-invalid rounded-0", **kwargs)|safe }}
+        <ul class="list-group mt-2">
+            {% for error in field.errors %}
+                <li class="list-group-item list-group-item-danger py-1 px-2 small rounded-0">{{ error }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        {{ field(class="form-control rounded-0", **kwargs)|safe }}
+    {% endif %}
+</div>
+{% endmacro %}

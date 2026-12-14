@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="bg-white border p-3 mb-4 d-flex flex-wrap gap-3 justify-content-between align-items-center">
+    <span class="small text-uppercase fw-bold text-muted">Навігація по резюме:</span>
+    <div class="d-flex flex-wrap gap-3">
+        <a href="#about" class="footer-link small fw-semibold">01. Про себе</a>
+        <a href="#education" class="footer-link small fw-semibold">02. Освіта</a>
+        <a href="#skills" class="footer-link small fw-semibold">03. Навички</a>
+        <a href="#technologies" class="footer-link small fw-semibold">04. Технології</a>
+        <a href="#projects" class="footer-link small fw-semibold">05. Проєкти</a>
+    </div>
+</div>
+
+<article class="resume-document bg-white border p-4 p-md-5">
+    <section id="about" class="resume-section pb-4 pb-md-5 border-bottom">
+        <div class="row align-items-center g-4">
+            <div class="col-md-4 col-lg-3 text-center text-md-start">
+                <img src="{{ url_for('static', filename='images/avatar.png') }}"
+                     alt="Фото профілю — {{ profile.full_name }}"
+                     class="profile-photo img-fluid border">
+            </div>
+            <div class="col-md-8 col-lg-9">
+                <p class="section-label text-uppercase mb-1">01 / Про себе</p>
+                <h1 class="display-5 fw-bold mb-2">{{ profile.full_name }}</h1>
+                <p class="lead text-secondary fw-medium mb-3">{{ profile.role }} &bull; {{ profile.location }}</p>
+                <p class="mb-4 text-body-secondary">{{ profile.about }}</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{{ url_for('contact') }}" class="btn btn-dark rounded-0 px-4">Зв'язатися</a>
+                    <a href="{{ url_for('products.list_products') }}" class="btn btn-outline-dark rounded-0 px-4">Каталог товарів</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education" class="resume-section py-4 py-md-5 border-bottom">
+        <div class="row g-4">
+            <div class="col-lg-3">
+                <p class="section-label text-uppercase mb-1">02 / Освіта</p>
+                <h2 class="h4 fw-bold">Академічна підготовка</h2>
+            </div>
+            <div class="col-lg-9">
+                {% for item in profile.education %}
+                <div class="education-item">
+                    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-baseline mb-1">
+                        <h3 class="h5 fw-bold mb-0">{{ item.degree }}</h3>
+                        <span class="badge bg-dark rounded-0 mt-1 mt-sm-0">{{ item.period }}</span>
+                    </div>
+                    <p class="fw-semibold text-secondary mb-2">{{ item.institution }}</p>
+                    <p class="mb-0 text-body-secondary">{{ item.details }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="resume-section py-4 py-md-5 border-bottom">
+        <div class="row g-4">
+            <div class="col-lg-3">
+                <p class="section-label text-uppercase mb-1">03 / Навички</p>
+                <h2 class="h4 fw-bold">Ключові компетенції</h2>
+            </div>
+            <div class="col-lg-9">
+                <ul class="list-group list-group-flush border-top border-bottom">
+                    {% for skill in profile.skills %}
+                    <li class="list-group-item px-0 py-3 d-flex align-items-center">
+                        <span class="skill-marker me-3">&#9632;</span>
+                        <span>{{ skill }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="technologies" class="resume-section py-4 py-md-5 border-bottom">
+        <div class="row g-4">
+            <div class="col-lg-3">
+                <p class="section-label text-uppercase mb-1">04 / Технології</p>
+                <h2 class="h4 fw-bold">Стек розробки</h2>
+            </div>
+            <div class="col-lg-9">
+                <div class="row g-3">
+                    {% for category, items in profile.technologies.items() %}
+                    <div class="col-sm-6">
+                        <div class="tech-card border p-3 h-100">
+                            <h3 class="h6 text-uppercase fw-bold text-secondary mb-3">{{ category }}</h3>
+                            <div class="d-flex flex-wrap gap-2">
+                                {% for tech in items %}
+                                <span class="badge tech-badge rounded-0">{{ tech }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="resume-section pt-4 pt-md-5">
+        <div class="row g-4">
+            <div class="col-lg-3">
+                <p class="section-label text-uppercase mb-1">05 / Досвід та проєкти</p>
+                <h2 class="h4 fw-bold">Реалізовані рішення</h2>
+            </div>
+            <div class="col-lg-9">
+                <div class="d-flex flex-column gap-4">
+                    {% for project in profile.projects %}
+                    <div class="project-card border p-4">
+                        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-baseline mb-2">
+                            <h3 class="h5 fw-bold mb-0">{{ project.title }}</h3>
+                            <span class="text-muted small fw-semibold">{{ project.period }}</span>
+                        </div>
+                        <p class="small text-uppercase fw-semibold text-accent mb-2">{{ project.stack }}</p>
+                        <p class="mb-0 text-body-secondary">{{ project.description }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+</article>
+{% endblock %}

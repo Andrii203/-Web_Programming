@@ -1,0 +1,113 @@
+:root {
+    --color-ink: #18181b;
+    --color-muted: #52525b;
+    --color-surface: #ffffff;
+    --color-canvas: #f4f4f5;
+    --color-border: #e4e4e7;
+    --color-accent: #e11d48;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    line-height: 1.6;
+}
+
+.brand-accent {
+    color: var(--color-accent);
+    margin-right: 0.35rem;
+}
+
+.navbar-nav .nav-link {
+    color: var(--color-ink);
+    font-size: 0.95rem;
+    transition: color 0.15s ease-in-out;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    color: var(--color-accent);
+}
+
+.section-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--color-accent);
+}
+
+.text-accent {
+    color: var(--color-accent);
+}
+
+.profile-photo {
+    width: 210px;
+    height: 210px;
+    object-fit: cover;
+    border-color: var(--color-ink) !important;
+}
+
+.product-thumb {
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.skill-marker {
+    color: var(--color-accent);
+    font-size: 0.7rem;
+}
+
+.tech-card {
+    background-color: var(--color-canvas);
+    border-color: var(--color-border) !important;
+}
+
+.tech-badge {
+    background-color: var(--color-ink);
+    color: var(--color-surface);
+    font-weight: 500;
+    padding: 0.45em 0.75em;
+    font-size: 0.82rem;
+}
+
+.project-card {
+    transition: border-color 0.2s ease;
+}
+
+.project-card:hover {
+    border-color: var(--color-ink) !important;
+}
+
+.contact-link,
+.footer-link {
+    color: var(--color-ink);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.contact-link:hover,
+.footer-link:hover {
+    color: var(--color-accent);
+    border-bottom-color: var(--color-accent);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--color-ink);
+    box-shadow: none;
+}
+
+@media (max-width: 767.98px) {
+    .profile-photo {
+        width: 160px;
+        height: 160px;
+    }
+}

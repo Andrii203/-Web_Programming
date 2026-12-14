@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="bg-white border p-4 p-md-5">
+    <div class="mb-4">
+        <a href="{{ url_for('products.list_products') }}" class="footer-link small fw-semibold">&larr; Повернутися до списку товарів</a>
+    </div>
+
+    <div class="row g-4 align-items-start">
+        <div class="col-md-5">
+            {% if product.image %}
+                <img src="{{ url_for('products.static', filename=product.image) }}"
+                     class="img-fluid border w-100" alt="{{ product.name }}">
+            {% else %}
+                <img src="{{ url_for('static', filename='images/product_placeholder.png') }}"
+                     class="img-fluid border w-100" alt="{{ product.name }}">
+            {% endif %}
+        </div>
+
+        <div class="col-md-7">
+            <span class="badge tech-badge rounded-0 mb-2">{{ categories.get(product.category, product.category) }}</span>
+            <h1 class="h2 fw-bold mb-2">{{ product.name }}</h1>
+            <p class="h3 text-accent fw-bold mb-3">{{ "%.2f"|format(product.price) }} грн</p>
+
+            <ul class="list-unstyled small text-muted border-top border-bottom py-3 mb-4">
+                <li><strong>ID товару:</strong> #{{ product.id }}</li>
+                <li><strong>В наявності:</strong> {{ product.quantity }} од.</li>
+                <li><strong>Дата створення:</strong> {{ product.created_at }}</li>
+            </ul>
+
+            <h2 class="h6 text-uppercase fw-bold text-secondary">Опис товару</h2>
+            <p class="text-body-secondary mb-4">{{ product.content }}</p>
+
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{{ url_for('products.edit_product', product_id=product.id) }}"
+                   class="btn btn-dark rounded-0 px-4">Редагувати</a>
+
+                <form method="POST" action="{{ url_for('products.remove_product', product_id=product.id) }}"
+                      onsubmit="return confirm('Ви дійсно бажаєте видалити цей товар?');">
+                    <button type="submit" class="btn btn-outline-danger rounded-0 px-4">Видалити</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

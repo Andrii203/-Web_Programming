@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="bg-white border p-4 p-md-5">
+    <p class="section-label text-uppercase mb-1">Модульна структура / Лабораторна №3</p>
+    <h1 class="h2 fw-bold mb-3">Homepage — Інформація про клієнтський запит</h1>
+    <p class="text-body-secondary mb-4">
+        Дана сторінка демонструє роботу маршруту <code>/homepage</code> та отримання метаданих із об'єкта <code>request</code>.
+    </p>
+    <div class="border p-4 bg-light">
+        <h2 class="h6 text-uppercase fw-bold text-secondary mb-2">User-Agent вашого браузера:</h2>
+        <p class="mb-0 font-monospace small">{{ agent }}</p>
+    </div>
+</div>
+{% endblock %}

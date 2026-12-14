@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="bg-white border p-4 p-md-5">
+            <p class="section-label text-uppercase mb-1">Автентифікація / Сесії</p>
+            <h1 class="h2 fw-bold mb-4 text-center">Login</h1>
+
+            <form method="POST" action="{{ url_for('users.login') }}">
+                <div class="mb-3">
+                    <label for="username" class="form-label fw-semibold">User name</label>
+                    <input type="text" class="form-control rounded-0" id="username" name="username"
+                           placeholder="user1" required>
+                </div>
+
+                <div class="mb-4">
+                    <label for="password" class="form-label fw-semibold">Password</label>
+                    <input type="password" class="form-control rounded-0" id="password" name="password"
+                           placeholder="password123" required>
+                </div>
+
+                <button type="submit" class="btn btn-dark rounded-0 w-100 py-2">Sign in</button>
+            </form>
+
+            <div class="border-top mt-4 pt-3 small text-muted">
+                Тестові облікові записи: <code>user1 / password123</code> або <code>admin / admin123</code>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

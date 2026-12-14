@@ -1,0 +1,48 @@
+<header class="site-header sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom" aria-label="Головна навігація">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-uppercase" href="{{ url_for('resume') }}">
+                <span class="brand-accent">&#9632;</span> АВ / FLASK LABS
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                    aria-controls="mainNavbar" aria-expanded="false" aria-label="Перемкнути навігацію">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-1">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'resume' %}active fw-semibold{% endif %}"
+                           href="{{ url_for('resume') }}">Резюме</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'home' %}active fw-semibold{% endif %}"
+                           href="{{ url_for('home') }}">Homepage</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.blueprint == 'products' %}active fw-semibold{% endif %}"
+                           href="{{ url_for('products.list_products') }}">Товари</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'users.greetings' %}active fw-semibold{% endif %}"
+                           href="{{ url_for('users.greetings', name='John', age=30) }}">Users</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'contact' %}active fw-semibold{% endif %}"
+                           href="{{ url_for('contact') }}">Контакти</a>
+                    </li>
+                    {% if session.get('username') %}
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-outline-dark btn-sm rounded-0 px-3 py-2 {% if request.endpoint == 'users.profile' %}active{% endif %}"
+                           href="{{ url_for('users.profile') }}">Профіль ({{ session['username'] }})</a>
+                    </li>
+                    {% else %}
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-dark btn-sm rounded-0 px-3 py-2 {% if request.endpoint == 'users.login' %}active{% endif %}"
+                           href="{{ url_for('users.login') }}">Login</a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>

@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="border p-4 p-md-5 {% if theme == 'dark' %}bg-dark text-white border-secondary{% else %}bg-white text-dark{% endif %}">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 pb-4 border-bottom {% if theme == 'dark' %}border-secondary{% endif %}">
+        <div>
+            <p class="section-label text-uppercase mb-1">Кабінет користувача</p>
+            <h1 class="h2 fw-bold mb-1">Ласкаво просимо до сторінки Інфо, {{ username }}!</h1>
+            <p class="mb-0 {% if theme == 'dark' %}text-light opacity-75{% else %}text-muted{% endif %}">
+                Тут ви можете керувати сесією, cookies та кольоровою схемою інтерфейсу.
+            </p>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+            <a href="{{ url_for('users.set_theme', scheme='light') }}"
+               class="btn btn-sm rounded-0 {% if theme == 'light' %}btn-dark{% else %}btn-outline-light{% endif %}">
+                Світла тема
+            </a>
+            <a href="{{ url_for('users.set_theme', scheme='dark') }}"
+               class="btn btn-sm rounded-0 {% if theme == 'dark' %}btn-light{% else %}btn-outline-dark{% endif %}">
+                Темна тема
+            </a>
+            <form method="POST" action="{{ url_for('users.logout') }}" class="d-inline">
+                <button type="submit" class="btn btn-danger btn-sm rounded-0 px-3">Вийти</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-2">
+        <div class="col-lg-6">
+            <div class="border p-4 {% if theme == 'dark' %}border-secondary bg-black bg-opacity-25{% else %}bg-light{% endif %}">
+                <h2 class="h5 fw-bold mb-3">Додати кукі</h2>
+                <form method="POST" action="{{ url_for('users.add_cookie') }}">
+                    <div class="row g-2">
+                        <div class="col-sm-4">
+                            <label for="cookie_key" class="form-label small fw-semibold">Ключ кукі</label>
+                            <input type="text" class="form-control form-control-sm rounded-0" id="cookie_key" name="cookie_key" required>
+                        </div>
+                        <div class="col-sm-4">
+                            <label for="cookie_value" class="form-label small fw-semibold">Значення кукі</label>
+                            <input type="text" class="form-control form-control-sm rounded-0" id="cookie_value" name="cookie_value" required>
+                        </div>
+                        <div class="col-sm-4">
+                            <label for="cookie_max_age" class="form-label small fw-semibold">Термін дії (сек)</label>
+                            <input type="number" class="form-control form-control-sm rounded-0" id="cookie_max_age" name="cookie_max_age" min="1">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-success btn-sm rounded-0 mt-3 px-3">Додати кукі</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="border p-4 {% if theme == 'dark' %}border-secondary bg-black bg-opacity-25{% else %}bg-light{% endif %}">
+                <h2 class="h5 fw-bold mb-3">Видалити кукі</h2>
+                <form method="POST" action="{{ url_for('users.delete_cookie') }}" class="mb-3">
+                    <label for="delete_key" class="form-label small fw-semibold">Ключ кукі для видалення</label>
+                    <div class="input-group input-group-sm">
+                        <input type="text" class="form-control rounded-0" id="delete_key" name="delete_key" required>
+                        <button type="submit" class="btn btn-warning rounded-0">Видалити за ключем</button>
+                    </div>
+                </form>
+
+                <form method="POST" action="{{ url_for('users.clear_cookies') }}">
+                    <button type="submit" class="btn btn-outline-danger btn-sm rounded-0">Видалити всі кукі</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4 pt-3">
+        <h2 class="h5 fw-bold mb-3">Список всіх кукі</h2>
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle mb-0 {% if theme == 'dark' %}table-dark{% endif %}">
+                <thead>
+                    <tr>
+                        <th style="width: 30%;">Ключ</th>
+                        <th>Значення</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for k, v in cookies.items() %}
+                    <tr>
+                        <td class="fw-semibold">{{ k }}</td>
+                        <td class="text-break small font-monospace">{{ v }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="2" class="text-center text-muted">Збережених кукі немає.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

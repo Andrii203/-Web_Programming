@@ -1,0 +1,15 @@
+<footer class="site-footer border-top bg-white mt-5 py-4">
+    <div class="container">
+        <div class="row align-items-center gy-3">
+            <div class="col-md-6 text-center text-md-start">
+                <span class="text-muted small">&copy; 2026 Андрій Волосянко. Лабораторні роботи №1–5 (Flask).</span>
+            </div>
+            <div class="col-md-6 text-center text-md-end">
+                <a href="{{ url_for('resume') }}" class="footer-link me-3">Резюме</a>
+                <a href="{{ url_for('products.list_products') }}" class="footer-link me-3">Товари</a>
+                <a href="{{ url_for('users.profile') }}" class="footer-link me-3">Профіль</a>
+                <a href="{{ url_for('contact') }}" class="footer-link">Контакти</a>
+            </div>
+        </div>
+    </div>
+</footer>

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% from 'includes/render_field.html' import render_field %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="bg-white border p-4 p-md-5">
+            <div class="mb-4">
+                <a href="{{ url_for('products.list_products') }}" class="footer-link small fw-semibold">&larr; До списку товарів</a>
+            </div>
+
+            <p class="section-label text-uppercase mb-1">TinyDB &amp; Flask-WTF</p>
+            <h1 class="h2 fw-bold mb-4">{{ "Редагувати товар" if is_edit else "Додати новий товар" }}</h1>
+
+            <form method="POST" enctype="multipart/form-data" novalidate>
+                {{ form.hidden_tag() }}
+                {{ render_field(form.name, placeholder="Наприклад: Ноутбук ThinkPad X1") }}
+                {{ render_field(form.category, class="form-select rounded-0") }}
+
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        {{ render_field(form.price, step="0.01", placeholder="0.00") }}
+                    </div>
+                    <div class="col-sm-6">
+                        {{ render_field(form.quantity, min="0") }}
+                    </div>
+                </div>
+
+                {{ render_field(form.content, placeholder="Детальний опис характеристик товару...") }}
+                {{ render_field(form.image) }}
+
+                {% if is_edit and product and product.image %}
+                <div class="mb-4 p-3 border bg-light">
+                    <p class="small fw-semibold mb-2">Поточне зображення (залиште поле порожнім, щоб не змінювати):</p>
+                    <img src="{{ url_for('products.static', filename=product.image) }}"
+                         alt="{{ product.name }}" style="max-height: 120px;" class="border">
+                </div>
+                {% endif %}
+
+                <div class="d-flex gap-2">
+                    {{ form.submit(class="btn btn-dark rounded-0 px-4 py-2") }}
+                    <a href="{{ url_for('products.list_products') }}" class="btn btn-outline-secondary rounded-0 px-4 py-2">Скасувати</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
